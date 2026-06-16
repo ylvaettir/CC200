@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CC200 - QR Menu Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-indigo-900 via-purple-900 to-indigo-800 min-h-screen">
+    <div class="min-h-screen flex flex-col items-center justify-center text-white px-4">
+        <h1 class="text-6xl font-bold mb-4 tracking-tight">CC200</h1>
+        <p class="text-xl text-indigo-200 mb-12">QR Code Menu Platform for Cafes & Restaurants</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl w-full">
+            <a href="#" class="bg-white/10 backdrop-blur-lg rounded-xl p-8 text-center hover:bg-white/20 transition border border-white/20">
+                <div class="text-4xl mb-4">📱</div>
+                <h3 class="text-lg font-semibold mb-2">Customer Menu</h3>
+                <p class="text-indian-200 text-sm">Scan QR code to view menu and place orders</p>
+            </a>
+            <a href="{% url 'managers:login' %}" class="bg-white/10 backdrop-blur-lg rounded-xl p-8 text-center hover:bg-white/20 transition border border-white/20">
+                <div class="text-4xl mb-4">👨‍💼</div>
+                <h3 class="text-lg font-semibold mb-2">Manager Portal</h3>
+                <p class="text-indian-200 text-sm">Manage your menu, view orders, and update prices</p>
+            </a>
+            <a href="{% url 'admin_portal:dashboard' %}" class="bg-white/10 backdrop-blur-lg rounded-xl p-8 text-center hover:bg-white/20 transition border border-white/20">
+                <div class="text-4xl mb-4">⚙️</div>
+                <h3 class="text-lg font-semibold mb-2">Admin Portal</h3>
+                <p class="text-indian-200 text-sm">Oversee cafes, subscriptions, and transactions</p>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

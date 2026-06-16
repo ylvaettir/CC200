@@ -1,0 +1,68 @@
+{% extends 'managers/base.html' %}
+{% block content %}
+<div class="flex justify-between items-center mb-6">
+    <h2 class="text-2xl font-bold">Menu Management</h2>
+    <div class="space-x-2">
+        <a href="{% url 'managers:category_create' %}" class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600">+ Category</a>
+        <a href="{% url 'managers:menu_item_create' %}" class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700">+ Menu Item</a>
+    </div>
+</div>
+
+<div class="space-y-6">
+    {% for category in categories %}
+    <div class="bg-white rounded-lg shadow">
+        <div class="px-6 py-4 border-b flex justify-between items-center">
+            <h3 class="text-lg font-semibold">{{ category.name }}</h3>
+            <span class="text-gray-500 text-sm">{{ category.items.count }} items</span>
+        </div>
+        {% if category.items.all %}
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead>
+                    <tr class="text-left text-gray-500 text-sm bg-gray-50">
+                        <th class="px-6 py-3">Image</th>
+                        <th class="px-6 py-3">Name</th>
+                        <th class="px-6 py-3">Price</th>
+                        <th class="px-6 py-3">Available</th>
+                        <th class="px-6 py-3">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in category.items.all %}
+                    <tr class="border-t">
+                        <td class="px-6 py-3">
+                            {% if item.image %}
+                            <img src="{{ item.image.url }}" alt="{{ item.name }}" class="w-12 h-12 object-cover rounded">
+                            {% else %}
+                            <div class="w-12 h-12 bg-gray-200 rounded flex items-center justify-center text-gray-400 text-xs">No img</div>
+                            {% endif %}
+                        </td>
+                        <td class="px-6 py-3">{{ item.name }}</td>
+                        <td class="px-6 py-3">${{ item.price }}</td>
+                        <td class="px-6 py-3">
+                            {% if item.is_available %}
+                                <span class="text-green-600">Yes</span>
+                            {% else %}
+                                <span class="text-red-600">No</span>
+                            {% endif %}
+                        </td>
+                        <td class="px-6 py-3 space-x-2">
+                            <a href="{% url 'managers:menu_item_edit' item.id %}" class="text-indigo-600 hover:text-indigo-800">Edit</a>
+                            <a href="{% url 'managers:menu_item_delete' item.id %}" class="text-red-600 hover:text-red-800" onclick="return confirm('Delete this item?')">Delete</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="p-6 text-gray-500">No items in this category</div>
+        {% endif %}
+    </div>
+    {% empty %}
+    <div class="bg-white rounded-lg shadow p-6 text-center text-gray-500">
+        No categories yet. Create your first category to get started.
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'managers/base.html' %}
+{% block content %}
+<div class="flex justify-between items-center mb-6">
+    <h2 class="text-2xl font-bold">Tables</h2>
+</div>
+
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+    {% for table in tables %}
+    <div class="bg-white rounded-lg shadow p-4 text-center">
+        <div class="text-4xl font-bold text-indigo-600 mb-2">{{ table.table_number }}</div>
+        <p class="text-gray-500 text-sm">Table {{ table.table_number }}</p>
+        {% if table.qr_code %}
+        <img src="{{ table.qr_code.url }}" alt="QR for Table {{ table.table_number }}" class="mx-auto mt-2 w-24 h-24">
+        {% endif %}
+    </div>
+    {% empty %}
+    <div class="col-span-full bg-white rounded-lg shadow p-6 text-center text-gray-500">
+        No tables yet. Add tables in the admin panel.
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends 'managers/base.html' %}
+{% block content %}
+<div class="bg-white rounded-lg shadow max-w-2xl mx-auto">
+    <div class="px-6 py-4 border-b flex justify-between items-center">
+        <h2 class="text-lg font-semibold">Order #{{ order.id }}</h2>
+        <span class="px-3 py-1 rounded text-sm {% if order.status == 'pending' %}bg-yellow-100 text-yellow-800{% elif order.status == 'completed' %}bg-green-100 text-green-800{% endif %}">
+            {{ order.get_status_display }}
+        </span>
+    </div>
+    <div class="p-6">
+        <div class="grid grid-cols-2 gap-4 mb-6">
+            <div>
+                <p class="text-gray-500 text-sm">Table</p>
+                <p class="font-medium">{{ order.table.table_number|default:"Takeaway" }}</p>
+            </div>
+            <div>
+                <p class="text-gray-500 text-sm">Customer</p>
+                <p class="font-medium">{{ order.customer_name|default:"Anonymous" }}</p>
+            </div>
+            <div>
+                <p class="text-gray-500 text-sm">Time</p>
+                <p class="font-medium">{{ order.created_at|date:"M d, H:i" }}</p>
+            </div>
+            <div>
+                <p class="text-gray-500 text-sm">Notes</p>
+                <p class="font-medium">{{ order.notes|default:"-" }}</p>
+            </div>
+        </div>
+        <h3 class="font-semibold mb-3">Items</h3>
+        <table class="w-full mb-4">
+            <thead>
+                <tr class="text-left text-gray-500 text-sm border-b">
+                    <th class="pb-2">Item</th>
+                    <th class="pb-2">Qty</th>
+                    <th class="pb-2">Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in order.items.all %}
+                <tr class="border-t">
+                    <td class="py-2">{{ item.item_name }}</td>
+                    <td class="py-2">{{ item.quantity }}</td>
+                    <td class="py-2">${{ item.unit_price }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <div class="text-right font-bold text-lg">Total: ${{ order.total_price }}</div>
+    </div>
+</div>
+{% endblock %}

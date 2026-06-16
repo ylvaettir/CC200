@@ -1,0 +1,62 @@
+{% extends 'admin_portal/base.html' %}
+{% block content %}
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+    <div class="bg-white p-6 rounded-lg shadow">
+        <h3 class="text-gray-500 text-sm uppercase">Total Cafes</h3>
+        <p class="text-3xl font-bold text-indigo-600 mt-2">{{ total_cafes }}</p>
+    </div>
+    <div class="bg-white p-6 rounded-lg shadow">
+        <h3 class="text-gray-500 text-sm uppercase">Active Subscriptions</h3>
+        <p class="text-3xl font-bold text-green-600 mt-2">{{ active_cafes }}</p>
+    </div>
+    <div class="bg-white p-6 rounded-lg shadow">
+        <h3 class="text-gray-500 text-sm uppercase">Total Orders</h3>
+        <p class="text-3xl font-bold text-blue-600 mt-2">{{ total_orders }}</p>
+    </div>
+    <div class="bg-white p-6 rounded-lg shadow">
+        <h3 class="text-gray-500 text-sm uppercase">Revenue</h3>
+        <p class="text-3xl font-bold text-yellow-600 mt-2">${{ total_revenue }}</p>
+    </div>
+</div>
+
+<div class="bg-white rounded-lg shadow">
+    <div class="px-6 py-4 border-b flex justify-between items-center">
+        <h2 class="text-lg font-semibold">Registered Cafes</h2>
+        <a href="{% url 'admin_portal:cafes_list' %}" class="text-indigo-600 hover:text-indigo-800">View All</a>
+    </div>
+    <div class="p-6">
+        {% if recent_cafes %}
+        <table class="w-full">
+            <thead>
+                <tr class="text-left text-gray-500 text-sm">
+                    <th class="pb-3">Name</th>
+                    <th class="pb-3">Status</th>
+                    <th class="pb-3">Managers</th>
+                    <th class="pb-3">Created</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cafe in recent_cafes %}
+                <tr class="border-t">
+                    <td class="py-3">
+                        <a href="{% url 'admin_portal:cafe_detail' cafe.id %}" class="text-indigo-600 hover:text-indigo-800">{{ cafe.name }}</a>
+                    </td>
+                    <td class="py-3">
+                        {% if cafe.subscription_active %}
+                            <span class="text-green-600">Active</span>
+                        {% else %}
+                            <span class="text-red-600">Inactive</span>
+                        {% endif %}
+                    </td>
+                    <td class="py-3">{{ cafe.managers.count }}</td>
+                    <td class="py-3">{{ cafe.created_at|date:"M d, Y" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-gray-500">No cafes registered yet</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

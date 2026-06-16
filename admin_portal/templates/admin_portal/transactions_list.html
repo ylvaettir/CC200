@@ -1,0 +1,56 @@
+{% extends 'admin_portal/base.html' %}
+{% block content %}
+<div class="flex justify-between items-center mb-6">
+    <h2 class="text-2xl font-bold">Transactions</h2>
+    <form method="get" class="flex space-x-2">
+        <select name="cafe" class="border rounded px-3 py-2">
+            <option value="">All Cafes</option>
+            {% for cafe in cafes %}
+            <option value="{{ cafe.id }}" {% if request.GET.cafe == cafe.id|stringformat:"s" %}selected{% endif %}>{{ cafe.name }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700">Filter</button>
+    </form>
+</div>
+
+<div class="bg-white rounded-lg shadow overflow-hidden">
+    <table class="w-full">
+        <thead>
+            <tr class="text-left text-gray-500 text-sm bg-gray-50">
+                <th class="px-6 py-3">Cafe</th>
+                <th class="px-6 py-3">Amount</th>
+                <th class="px-6 py-3">Type</th>
+                <th class="px-6 py-3">Description</th>
+                <th class="px-6 py-3">Status</th>
+                <th class="px-6 py-3">Date</th>
+                <th class="px-6 py-3">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for t in transactions %}
+            <tr class="border-t">
+                <td class="px-6 py-4">{{ t.cafe.name }}</td>
+                <td class="px-6 py-4 font-medium">${{ t.amount }}</td>
+                <td class="px-6 py-4 text-sm">{{ t.get_transaction_type_display }}</td>
+                <td class="px-6 py-4 text-sm text-gray-500">{{ t.description|default:"-" }}</td>
+                <td class="px-6 py-4">
+                    {% if t.paid %}
+                        <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm">Paid</span>
+                    {% else %}
+                        <span class="bg-red-100 text-red-800 px-2 py-1 rounded text-sm">Unpaid</span>
+                    {% endif %}
+                </td>
+                <td class="px-6 py-4 text-sm text-gray-500">{{ t.created_at|date:"M d, Y" }}</td>
+                <td class="px-6 py-4">
+                    <a href="{% url 'admin_portal:transaction_toggle_paid' t.id %}" class="text-indigo-600 hover:text-indigo-800">Toggle</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7" class="px-6 py-4 text-center text-gray-500">No transactions found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

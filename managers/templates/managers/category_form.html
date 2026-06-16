@@ -1,0 +1,19 @@
+{% extends 'managers/base.html' %}
+{% block content %}
+<div class="bg-white rounded-lg shadow max-w-lg mx-auto">
+    <div class="px-6 py-4 border-b">
+        <h2 class="text-lg font-semibold">New Category</h2>
+    </div>
+    <form method="post" class="p-6">
+        {% csrf_token %}
+        <div class="mb-4">
+            <label class="block text-gray-700 font-medium mb-2">Category Name</label>
+            <input type="text" name="name" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+        </div>
+        <div class="flex justify-end space-x-2">
+            <a href="{% url 'managers:menu_list' %}" class="px-4 py-2 border rounded-lg text-gray-600 hover:bg-gray-50">Cancel</a>
+            <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">Create</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
